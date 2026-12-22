@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify </title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="utility.css">
+    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="left">
+
+            <div class="home bg-grey rounded p-1">
+
+                <img src="img/logo.svg" class="logo" alt="Spotify">
+
+                <ul>
+                    <li>
+                        <img src="img/home.svg" class="invert" alt="">
+                        Home
+                    </li>
+
+                    <li>
+                        <img src="img/search.svg" class="searchIcon" alt="Search">
+                        Search
+                    </li>
+                    <li class="active"></li>
+                </ul>
+
+            </div>
+
+            <div class="library bg-grey rounded p-1 m-1">
+
+                <h2>Your Library</h2>
+                <h3 style="margin-top: 20px;">Favorite Songs</h3>
+                <div id="recentlyPlayed"> </div>
+                <h3 id="queueTitle">Up Next (0)</h3>
+                <div id="queue"></div>
+
+                <button id="createPlaylistBtn">
+                    + Create Playlist
+                </button>
+
+                <div id="playlistList"></div>
+
+                <div id="favoriteList"></div>
+
+            </div>
+
+        </aside>
+
+        <!-- RIGHT SIDEBAR -->
+        <main class="right">
+            <div class="mainContent">
+
+                <header class="pageHeader">
+
+                    <h2>Moon's Music Space</h2>
+
+                    <!-- <p>Your Personal Music Collection</p> -->
+
+                </header>
+                <!-- hero banner -->
+                <section class="heroBanner">
+                    <h2>Ready When You Are 🎧</h2>
+                    <p>10 Songs • Ad-Free • Unlimited Listening</p>
+                </section>
+
+
+                <!-- SEARCH BAR -->
+                <section class="searchSection">
+                    <h1>Spotify Playlists</h1>
+
+                    <div class="searchBox">
+
+                        <img id="search" src="img/search.svg" alt="Search">
+
+                        <input id="searchInput" type="text" placeholder="Search songs, artists..." autocomplete="off"
+                            spellcheck="false">
+
+                    </div>
+
+                </section>
+
+                <!-- Main Content -->
+                <section class="cardContainer">
+
+                    <!-- Dynamic Cards Here -->
+
+                </section>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Music Player -->
+    <footer class="playbar">
+
+        <!-- LEFT -->
+        <div class="songInfo">
+
+            <img id="playbarCover" src="img/playbar-cover.png" alt="Album Cover">
+
+            <div class="songDetails">
+
+                <div class="songText">
+                    <div class="visualizer">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <h4 id="leftSongTitle">No Song</h4>
+
+                    <p id="leftArtistName">Spotify</p>
+
+                </div>
+
+                <span id="favoriteBtn">🤍</span>
+
+            </div>
+
+        </div>
+
+        <!-- CENTER -->
+        <div class="playerCenter">
+
+            <div class="songbuttons">
+
+                <img id="previous" src="img/previous.svg">
+                <div class="playWrapper">
+
+                    <span id="masterPlay">▶</span>
+
+                    <span class="playRipple"></span>
+
+                </div>
+
+
+                <img id="next" src="img/next.svg">
+
+                <img id="shuffle" src="img/shuffle.svg">
+
+                <img id="repeat" src="img/repeat.svg">
+
+            </div>
+
+            <div class="timeRow">
+
+                <span class="currentTime">0:00</span>
+
+                <div class="seekbar">
+
+                    <div class="progress">
+
+                        <div class="progressFill"></div>
+
+                        <div class="circle"></div>
+
+                    </div>
+
+                </div>
+
+                <span class="totalTime">0:00</span>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="volume">
+
+            <img id="volume" src="img/volume.svg">
+
+            <input type="range" id="volumeSlider" min="0" max="100" value="80">
+            <img id="lyricsBtn" src="img/microphone.svg" alt="Lyrics" title="Lyrics">
+            <img id="fullscreenBtn" src="img/fullscreen.svg" title="Now Playing" alt="Now Playing">
+
+
+        </div>
+
+    </footer>
+    <!-- LYRICS PANEL -->
+
+    <aside class="lyricsPanel" id="lyricsPanel">
+
+        <div class="lyricsHeader">
+
+            <h2>Now Playing</h2>
+
+            <button id="closeLyrics">✕</button>
+
+        </div>
+
+        <img id="lyricsCover" src="img/playbar-cover.png" alt="Album Cover">
+
+        <h3 id="lyricsTitle">No Song</h3>
+
+        <p id="lyricsArtist">Spotify</p>
+
+        <div class="lyricsContent">
+            <p id="lyricsText">
+                Lyrics will appear here...
+            </p>
+        </div>
+
+    </aside>
+    <div id="toast"></div>
+    <div class="fullscreenPlayer" id="fullscreenPlayer">
+        <div class="fullscreenBackground" id="fullscreenBackground"></div>
+        <div class="fullscreenContent">
+
+            <button id="closeFullscreen">✕</button>
+
+            <img id="fsCover" src="img/fullscreen.svg">
+
+            <h1 id="fsTitle">No Song</h1>
+
+            <h3 id="fsArtist">Spotify</h3>
+
+            <div class="fsProgress">
+
+                <div class="fsProgressFill"></div>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
